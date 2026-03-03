@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 200 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 10%;
+
+    --primary: 174 72% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 174 40% 95%;
+    --secondary-foreground: 174 72% 25%;
+
+    --muted: 200 20% 96%;
+    --muted-foreground: 200 10% 45%;
+
+    --accent: 174 60% 90%;
+    --accent-foreground: 174 72% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 90%;
+    --input: 200 20% 90%;
+    --ring: 174 72% 40%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(174, 72%, 40%) 0%, hsl(190, 80%, 35%) 50%, hsl(200, 85%, 30%) 100%);
+    --hero-overlay: linear-gradient(135deg, hsla(174, 72%, 20%, 0.85) 0%, hsla(190, 80%, 15%, 0.7) 100%);
+    --section-gradient: linear-gradient(180deg, hsl(174, 40%, 97%) 0%, hsl(0, 0%, 100%) 100%);
+    --stat-gradient: linear-gradient(135deg, hsl(174, 72%, 40%) 0%, hsl(190, 80%, 45%) 100%);
+    --whatsapp: 142 70% 45%;
+    --call: 174 72% 40%;
+    --topbar-bg: 174 72% 30%;
+    --topbar-foreground: 0 0% 100%;
+    --footer-bg: 200 25% 10%;
+    --footer-foreground: 200 10% 80%;
+    
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 200 25% 8%;
+    --foreground: 0 0% 95%;
+    --card: 200 25% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 200 25% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 174 72% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 25% 15%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 200 25% 15%;
+    --muted-foreground: 200 10% 60%;
+    --accent: 200 25% 15%;
+    --accent-foreground: 0 0% 90%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 200 25% 18%;
+    --input: 200 25% 18%;
+    --ring: 174 72% 45%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+
+  .hero-overlay {
+    background: var(--hero-overlay);
+  }
+
+  .stat-gradient {
+    background: var(--stat-gradient);
+  }
+
+  .section-gradient {
+    background: var(--section-gradient);
+  }
+
+  .floating-btn {
+    @apply fixed z-50 flex items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-110;
+    width: 56px;
+    height: 56px;
+  }
+
+  .floating-whatsapp {
+    @apply floating-btn;
+    background-color: hsl(var(--whatsapp));
+    bottom: 24px;
+    right: 24px;
+  }
+
+  .floating-call {
+    @apply floating-btn;
+    background-color: hsl(var(--call));
+    bottom: 90px;
+    right: 24px;
+  }
+
+  .topbar {
+    background-color: hsl(var(--topbar-bg));
+    color: hsl(var(--topbar-foreground));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
